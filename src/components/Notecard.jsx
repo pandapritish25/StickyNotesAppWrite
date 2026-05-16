@@ -1,12 +1,17 @@
 import { useRef,useEffect, useState } from "react";
 import Trash from "../icons/trash";
 
-function Notecard( {note} ) {
+
+function Notecard( {note , isActivate, onActiveNoteId} ) {
     const colors = JSON.parse(note.colors);
     const body = JSON.parse(note.body);
     const mouseStartPos = useRef({ x: 0, y: 0 });
     const [position, setPosition] = useState(JSON.parse(note.position));
     const cardRef = useRef(null);
+    function saveData(key, value) {
+        console.log("Saving:", key, value);
+        localStorage.setItem(key, JSON.stringify(value));
+    }
 
     function mouseMove(e) {
     const dx = e.clientX - mouseStartPos.current.x;
@@ -14,11 +19,16 @@ function Notecard( {note} ) {
 
     mouseStartPos.current = { x: e.clientX, y: e.clientY };
 
-    setPosition((prev) => ({
-        x: prev.x + dx,
-        y: prev.y + dy,
-    }));
-    }
+    setPosition((prev) => {
+        let newX = prev.x + dx;
+        let newY = prev.y + dy;
+
+        newX = Math.max(0, newX);
+        newY = Math.max(0, newY);
+
+        return { x: newX, y: newY };
+    });
+}
 
   function mouseUp() {
     document.removeEventListener("mousemove", mouseMove);
@@ -28,9 +38,14 @@ function Notecard( {note} ) {
     saveData("position", newPosition);
   }
 function mouseDown(e) {
+    e.preventDefault();
+    onActiveNoteId(note.$id);
     mouseStartPos.current.x = e.clientX;
+
     mouseStartPos.current.y = e.clientY;
+
     document.addEventListener("mousemove", mouseMove);
+
     document.addEventListener("mouseup", mouseUp);
   }
 
@@ -57,6 +72,7 @@ function mouseDown(e) {
                 backgroundColor: colors.colorBody,
                 left: `${position.x}px`,
                 top: `${position.y}px`,
+                zIndex: isActivate ? 2 : 1,
             }
         }>
             <div className="card-header"
@@ -74,6 +90,9 @@ function mouseDown(e) {
                 ref={textareaRef}
                 onInput={() => {
                     autoGrow(textareaRef);
+                }}
+                onFocus={() => {
+                    onActiveNoteId(note.$id);
                 }}
                 defaultValue={body}>
                 </textarea>
