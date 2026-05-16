@@ -8,6 +8,7 @@ function Notecard( {note , isActivate, onActiveNoteId} ) {
     const mouseStartPos = useRef({ x: 0, y: 0 });
     const [position, setPosition] = useState(JSON.parse(note.position));
     const cardRef = useRef(null);
+    
     function saveData(key, value) {
         console.log("Saving:", key, value);
         localStorage.setItem(key, JSON.stringify(value));
