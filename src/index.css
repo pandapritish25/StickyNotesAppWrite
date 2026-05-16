@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  /* this is the font family if basically poppins exists then apply poppins else you would be needing to add
+  sans-serif  */
+  font-family: "Poppins", sans-serif;
+  /* the line height between each of the lines should be 1.5times  */
+  line-height: 1.5;
+  /* we would be needing to see how bold is the font for which the font weight is 400 here kept basically */
+  font-weight: 400;
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+}
+body{
+  margin: 0;
+  padding: 0;  
+  box-sizing: border-box;
+}
+
+
+/* changing the configurations for the app means I would be mentioning #app inside the folder , I would be
+getting the values for all the applications */
+#app {
+  background-color: #212228;
+    /* adding the height , width inside the folder and also we would be needing to add the height , width inside the
+  the applications 100 vh means this will be inside entire folder and 100 vw means this will be entire width of the
+  screen */
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  
+  /* thus we have given the background image inside the array and then we would be needing to see the linear gradient
+  for that reason we can see that the linear gradient is inside the array value but we would be needing to make the box size smaller
+  so as to have the values inside the folder */
+  background-size: 4em 4em;
+  background-image: 
+      linear-gradient(#292a30 0.1em, transparent 0.1em),
+      linear-gradient(90deg, #292a30 0.1em, transparent 0.1em);
+}
